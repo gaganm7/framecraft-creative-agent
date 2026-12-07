@@ -1,0 +1,14 @@
+{
+  "name": "framecraft-creative-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.22.0" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fal-ai/client": "1.11.0-alpha.4"
+  }
+}

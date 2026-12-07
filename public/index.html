@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Framecraft is a chat workspace for creating and refining images and short videos.">
+    <title>Framecraft</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Conversations">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i></span>
+          <span>Framecraft</span>
+          <button class="icon-button close-history" id="close-history" type="button" aria-label="Close history">×</button>
+        </div>
+        <button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> New conversation</button>
+        <nav class="history" aria-label="Recent conversations">
+          <h2>Conversations</h2>
+          <p class="history-empty" id="history-empty">Your conversations will appear here.</p>
+          <ul id="history"></ul>
+        </nav>
+        <p class="storage-note">History is saved in this browser.</p>
+      </aside>
+      <button class="scrim" id="scrim" type="button" tabindex="-1" aria-label="Close history" hidden></button>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="icon-button open-history" id="open-history" type="button" aria-label="Open history" aria-controls="sidebar" aria-expanded="false"><span class="history-icon" aria-hidden="true"></span></button>
+            <span id="thread-title" class="thread-title">New conversation</span>
+          </div>
+          <span class="mode" id="mode" data-mode="loading">Connecting…</span>
+        </header>
+
+        <div id="scroll-area" class="scroll-area">
+          <section id="welcome" class="welcome content-width" aria-labelledby="welcome-title">
+            <span class="mark hero-mark" aria-hidden="true"><i></i></span>
+            <h1 id="welcome-title">What will you make?</h1>
+            <p class="intro">Describe an image or short video. Refine it in the same conversation.</p>
+            <div class="starters" id="starters" aria-label="Example prompts">
+              <button class="starter" type="button" data-example="image">
+                <span class="starter-symbol still-symbol" aria-hidden="true"></span>
+                <span><strong>Create an image</strong><small>Try a product still life</small></span>
+              </button>
+              <button class="starter" type="button" data-example="video">
+                <span class="starter-symbol motion-symbol" aria-hidden="true"></span>
+                <span><strong>Make a video</strong><small>Try a short motion loop</small></span>
+              </button>
+              <button class="starter" type="button" data-example="reference">
+                <span class="starter-symbol edit-symbol" aria-hidden="true"></span>
+                <span><strong>Edit an image</strong><small>Start with a reference URL</small></span>
+              </button>
+            </div>
+          </section>
+          <section id="thread" class="thread content-width" aria-label="Conversation" hidden></section>
+        </div>
+
+        <div class="composer-area content-width">
+          <form id="composer" class="composer">
+            <label class="sr-only" for="prompt">Message Framecraft</label>
+            <textarea id="prompt" name="prompt" rows="2" maxlength="4000" placeholder="Describe what you want to make…" required></textarea>
+            <div id="reference-field" class="reference-field" hidden>
+              <label for="reference-url">Reference URL</label>
+              <div class="reference-row">
+                <input id="reference-url" name="referenceUrl" type="url" inputmode="url" placeholder="https://…" maxlength="2048">
+                <button id="clear-reference" class="icon-button" type="button" aria-label="Remove reference">×</button>
+              </div>
+            </div>
+            <div class="composer-actions">
+              <button id="add-reference" class="reference-button" type="button" aria-controls="reference-field" aria-expanded="false"><span class="link-icon" aria-hidden="true"></span> Reference URL</button>
+              <button id="send" class="send" type="submit">Send</button>
+            </div>
+          </form>
+          <p class="composer-note" id="composer-note">Enter to send <span aria-hidden="true">·</span> Shift + Enter for a new line</p>
+          <p class="sr-only" id="announcement" role="status"></p>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
